@@ -456,7 +456,12 @@ def traduzir_trecho(txt, de, para, prot, avisos, correcoes=(), motor="argos"):
     miolo = limpar_entrada(txt.strip())
     p = prot.proteger(miolo)
     if not re.search(r"[A-Za-zÀ-ÿ]{2,}", RE_MARCADOR.sub("", p)):
-        return txt  # so tinha links/termos protegidos
+        # so tinha links/termos protegidos: nada para o modelo, mas os termos do
+        # glossario ainda precisam ser trocados (ex.: celula "Free-roaming dog")
+        t = pos_corrigir(prot.restaurar(p, avisos), para, correcoes)
+        if miolo[:1].isupper() and t[:1].islower():
+            t = t[:1].upper() + t[1:]
+        return esp_ini + t + esp_fim
     t = traduzir_motor(p, de, para, motor)
     faltando = {int(m) for m in re.findall(r"XZ(\d+)QX", p)} - {int(m.group(1)) for m in RE_MARCADOR.finditer(t)}
     t = pos_corrigir(prot.restaurar(prot.concordar(t), avisos), para, correcoes)
