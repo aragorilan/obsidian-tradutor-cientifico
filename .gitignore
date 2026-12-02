@@ -1,0 +1,4 @@
+# chave da API e configuracoes pessoais do plugin
+data.json
+__pycache__/
+*.pyc

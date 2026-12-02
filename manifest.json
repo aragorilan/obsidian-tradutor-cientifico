@@ -1,0 +1,9 @@
+{
+  "id": "tradutor-cientifico",
+  "name": "Tradutor Científico",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Tradução EN⇄PT com glossário imposto: offline (Argos, sem internet) ou Claude (alta qualidade).",
+  "author": "Ilan",
+  "isDesktopOnly": true
+}

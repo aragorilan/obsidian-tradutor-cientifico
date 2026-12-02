@@ -1,0 +1,76 @@
+<div class="tr-painel">
+  <header class="tr-topo">
+    <div class="tr-titulo">
+      <span class="tr-logo" data-ref="logo"></span>
+      <div>
+        <h3>Tradutor</h3>
+        <p><span class="tr-ponto" data-ref="ponto"></span><span data-ref="estado">offline</span></p>
+      </div>
+    </div>
+    <div class="tr-motor" role="tablist" aria-label="Motor de tradução">
+      <button data-motor="offline" data-ref="mOff" title="Offline, instantâneo (Argos)">Rápido</button>
+      <button data-motor="offlinePlus" data-ref="mPlus" title="Offline, melhor qualidade (NLLB-200), ~1 s por frase">Offline+</button>
+      <button data-motor="claude" data-ref="mClaude" title="Máxima qualidade (usa a chave da Anthropic)">Claude</button>
+    </div>
+  </header>
+
+  <div class="tr-direcao">
+    <span data-ref="lingDe">Inglês</span>
+    <button class="tr-trocar" data-ref="trocar" aria-label="Inverter direção"></button>
+    <span data-ref="lingPara">Português</span>
+  </div>
+
+  <div class="tr-caixa">
+    <textarea data-ref="entrada" rows="6" placeholder="Cole um texto ou clique em “Usar seleção”…"></textarea>
+    <div class="tr-caixa-acoes">
+      <button class="tr-link" data-ref="usarSelecao">Usar seleção da nota</button>
+      <span data-ref="contador">0 caracteres</span>
+    </div>
+  </div>
+
+  <button class="tr-btn" data-ref="traduzir">
+    <span class="tr-btn-icone" data-ref="traduzirIcone"></span>
+    <span data-ref="traduzirTxt">Traduzir</span>
+    <kbd>Ctrl ↵</kbd>
+  </button>
+
+  <div class="tr-progresso" data-ref="progresso" hidden>
+    <div class="tr-barra"><div data-ref="barra"></div></div>
+    <p data-ref="progressoTxt"></p>
+  </div>
+
+  <section class="tr-resultados" data-ref="resultados" hidden>
+    <div class="tr-resultado ativo" data-ref="blocoA">
+      <div class="tr-resultado-topo">
+        <span class="tr-selo" data-ref="seloA">Offline</span>
+        <span class="tr-dica">clique no texto para editar</span>
+      </div>
+      <div class="tr-texto" data-ref="saidaA" contenteditable="true" spellcheck="true"></div>
+      <ul class="tr-avisos" data-ref="avisosA"></ul>
+    </div>
+
+    <button class="tr-comparar" data-ref="comparar">✨ Tirar dúvida: comparar com Claude</button>
+
+    <div class="tr-resultado" data-ref="blocoB" hidden>
+      <div class="tr-resultado-topo">
+        <span class="tr-selo tr-selo-claude">Claude</span>
+        <span class="tr-dica">clique para usar esta versão</span>
+      </div>
+      <div class="tr-texto" data-ref="saidaB" contenteditable="true" spellcheck="true"></div>
+      <ul class="tr-avisos" data-ref="avisosB"></ul>
+    </div>
+
+    <div class="tr-acoes">
+      <button data-ref="copiar">Copiar</button>
+      <button data-ref="inserir">Inserir abaixo</button>
+      <button data-ref="substituir" class="tr-acao-forte">Substituir seleção</button>
+    </div>
+  </section>
+
+  <footer class="tr-rodape">
+    <button class="tr-link" data-ref="notaInteira">Traduzir nota inteira</button>
+    <span class="tr-sep">·</span>
+    <button class="tr-link" data-ref="abrirGlossario">Glossário (<span data-ref="nGloss">0</span>)</button>
+    <button class="tr-link" data-ref="novoTermo">+ termo</button>
+  </footer>
+</div>
